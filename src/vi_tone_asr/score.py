@@ -15,7 +15,8 @@ REGIONAL_ONSETS = ({"d", "gi"}, {"s", "x"}, {"tr", "ch"})
 ERROR = 10_000
 GAP = ERROR + 2
 
-LOOP_REPEATS = 4
+# A repeated stretch this long is a stuck model. Chosen on the validation split.
+LOOP_WORDS = 20
 
 
 @dataclass(frozen=True)
@@ -93,17 +94,18 @@ def compare(ref: list[str], hyp: list[str]) -> list[Edit]:
     return edits[::-1]
 
 
-def repeated_phrases(words: list[str]) -> set[tuple[str, ...]]:
-    """Find phrases of any length said LOOP_REPEATS or more times in a row."""
-    found = set()
-    for size in range(1, len(words) // LOOP_REPEATS + 1):
-        for start in range(len(words) - size * LOOP_REPEATS + 1):
-            phrase = words[start : start + size]
-            if words[start : start + size * LOOP_REPEATS] == phrase * LOOP_REPEATS:
-                found.add(tuple(phrase))
-    return found
+def longest_repeat(words: list[str]) -> int:
+    """Count the words in the longest stretch that is one phrase said again and again."""
+    longest = 0
+    for size in range(1, len(words) // 2 + 1):
+        matches = 0
+        for word, later in zip(words, words[size:]):
+            matches = matches + 1 if word == later else 0
+            if matches >= size:
+                longest = max(longest, matches + size)
+    return longest
 
 
-def has_loop(ref: list[str], hyp: list[str]) -> bool:
-    """True if the output repeats a phrase that the reference doesn't repeat."""
-    return bool(repeated_phrases(hyp) - repeated_phrases(ref))
+def has_loop(hyp: list[str]) -> bool:
+    """True if the model got stuck, not if a speaker just said "cái cái cái"."""
+    return longest_repeat(hyp) >= LOOP_WORDS

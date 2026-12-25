@@ -9,6 +9,7 @@ __pycache__/
 # ViMD is CC BY-NC-ND: no audio, reference text or transcripts in git
 results/runs/
 results/audit/
+results/*.zip
 *.wav
 
 # Unnecessary folders
