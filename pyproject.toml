@@ -1,0 +1,34 @@
+[project]
+name = "vi-tone-asr-compression"
+version = "0.1.0"
+description = "Do tone errors grow faster than other errors when Vietnamese speech recognition models are compressed?"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = ["jiwer>=4.0", "numpy>=2.0"]
+
+[project.optional-dependencies]
+asr = ["torch>=2.6", "transformers>=5.0", "pyarrow>=17", "soundfile>=0.12", "soxr>=0.5", "hqq==0.2.8.post2"]
+
+[project.scripts]
+vi-tone = "vi_tone_asr.cli:main"
+
+[dependency-groups]
+dev = ["ruff>=0.8"]
+analysis = ["matplotlib>=3.9", "pyarrow>=17", "huggingface-hub>=1.0"]
+
+[build-system]
+requires = ["uv_build>=0.11.28,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "vi_tone_asr"
+
+# The laptop has no GPU, so use the much smaller CPU build there.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
