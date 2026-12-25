@@ -14,7 +14,7 @@ language = "vi"
 task = "transcribe"
 num_beams = 1
 do_sample = false
-max_new_tokens = 256     # confirm in the pilot that no output is cut off
+max_new_tokens = 440     # Whisper allows 448, including its 4 prompt tokens
 batch_size = 16
 
 [hqq]
