@@ -10,3 +10,6 @@ __pycache__/
 results/runs/
 results/audit/
 *.wav
+
+# Unnecessary folders
+docs/
