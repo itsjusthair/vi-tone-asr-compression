@@ -43,9 +43,9 @@ RIMES = frozenset(
 
 @dataclass(frozen=True)
 class Syllable:
-    onset: str  # "" if there is none / âm đầu 
-    rime: str # vần
-    tone: str  # dấu: ngang, huyền, sắc, hỏi, ngã or nặng
+    onset: str  # "" if there is none / âm đầu
+    rime: str  # vần
+    tone: str  # dấu: ngang, huyen, sac, hoi, nga or nang
 
 
 def parse(word: str) -> Syllable | None:
