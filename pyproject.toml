@@ -8,7 +8,7 @@ license = "MIT"
 dependencies = ["jiwer>=4.0", "numpy>=2.0"]
 
 [project.optional-dependencies]
-asr = ["torch>=2.6", "transformers>=5.0", "datasets>=4.0", "soundfile>=0.12", "hqq==0.2.8.post2"]
+asr = ["torch>=2.6", "transformers>=5.0", "pyarrow>=17", "soundfile>=0.12", "soxr>=0.5", "hqq==0.2.8.post2"]
 
 [project.scripts]
 vi-tone = "vi_tone_asr.cli:main"

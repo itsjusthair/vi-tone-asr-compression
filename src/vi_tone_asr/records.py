@@ -27,6 +27,7 @@ class Transcript:
     hypothesis: str
     audio_seconds: float
     decode_seconds: float
+    cut_off: bool  # the output reached max_new_tokens before it ended
 
 
 def append(path: Path, records: Iterable[Reference | Transcript]) -> None:
