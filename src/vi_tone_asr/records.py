@@ -33,6 +33,7 @@ def append(path: Path, records: Iterable[Reference | Transcript]) -> None:
     lines = "".join(
         json.dumps(asdict(record), ensure_ascii=False) + "\n" for record in records
     )
+    path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a+b") as f:
         f.seek(0)
         f.truncate(f.read().rfind(b"\n") + 1)
