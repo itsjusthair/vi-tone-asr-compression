@@ -23,8 +23,8 @@ dependencies = [
     { name = "psutil" },
     { name = "pyyaml" },
     { name = "safetensors" },
-    { name = "torch", version = "2.16.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin'" },
-    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform != 'darwin'" },
+    { name = "torch", version = "2.11.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin'" },
+    { name = "torch", version = "2.11.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform != 'darwin'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/62/dd/14c28a3918ae4d3e40d87e2edcb8737731e52c57f28f0980bb780f50dad6/accelerate-1.16.0.tar.gz", hash = "sha256:43c446b9affb145220946a63fe32e14e968fcfca645d25b5f1f3fdbc375657ae", size = 424969, upload-time = "2026-11-16T21:00:38.494Z" }
 wheels = [
@@ -483,6 +483,50 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/12/1e/963dfc249d5bbe88079b57a22556e981ddd9208e4b6116e48bdbfc01f26b/jiwer-4.0.0.tar.gz", hash = "sha256:ae9c051469102a61ef0927100baeeb4546f78d180c9b0948281d08eaf44c191e", size = 28074, upload-time = "2025-06-19T16:05:23.004Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/69/c9/172c525330c739a068c01050759a6f855ce16212db10a0359e690a03ac48/jiwer-4.0.0-py3-none-any.whl", hash = "sha256:7efaf0bd336b095d99ddef9dd67e1ee829d75d58aa2a81d9639870b01d6d95ea", size = 23034, upload-time = "2025-06-19T16:05:21.821Z" },
+]
+
+[[package]]
+name = "kaldi-native-fbank"
+version = "1.24.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/a4/fe/92e19dd18550519d9b72bd44f51c016e6404d221aba441cc028ede6f04ba/kaldi_native_fbank-1.24.0.tar.gz", hash = "sha256:b804c9044b66e14541a9395f88417d4b4a4a9e6830784e98441ca894f98c334b", size = 198965, upload-time = "2026-12-15T07:09:35.443Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/83/d2/850613cfb0392af120bc6bdbe788d8d5064c2974855a46c06c67865bf81a/kaldi_native_fbank-1.24.0-cp312-cp312-macosx_10_13_universal2.whl", hash = "sha256:d927951edd5df70aa4b425edd47cc23a4a5fd8d0996eae2a381220046bc3bad9", size = 845503, upload-time = "2026-12-15T07:06:11.723Z" },
+    { url = "https://files.pythonhosted.org/packages/33/77/e58a4f4ae3525c8ffbd1e4a605570b2367bd067635a48472a712d99ee597/kaldi_native_fbank-1.24.0-cp312-cp312-macosx_10_15_x86_64.whl", hash = "sha256:0b832b3be45d15c77a6892568dd9cb6e5301de88f025170d7be755c49868175b", size = 482324, upload-time = "2026-12-15T07:10:16.64Z" },
+    { url = "https://files.pythonhosted.org/packages/93/b9/b0e887cf54c713b121e7791722dd046151861a0682405d56a06a8138995b/kaldi_native_fbank-1.24.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:338528bae4f46999989e66e09ef3ed7cbeec0b6adb2d92707927a864ea1b4000", size = 449561, upload-time = "2026-12-15T07:12:35.342Z" },
+    { url = "https://files.pythonhosted.org/packages/d6/a5/d0a4a46f58d983e1745429e4708eb1298572f6d1d4570e2c7bd691f2b567/kaldi_native_fbank-1.24.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:d247a08ed5ca151931e34d1a972258ac1ac068dd62d9db55abb746160fca6f92", size = 507655, upload-time = "2026-12-15T07:09:44.79Z" },
+    { url = "https://files.pythonhosted.org/packages/29/da/ee74225c5c2ce3e872481f11f41d7142af976dcf12fbb06ace5e995844cd/kaldi_native_fbank-1.24.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:7ed85b42d624f909448a7608b9722f7d5461af402ff6f794c1c8cfcb405c0cf1", size = 549880, upload-time = "2026-12-15T07:08:41.587Z" },
+    { url = "https://files.pythonhosted.org/packages/34/a1/8487e3f3169d7173821b7114ed3ec0255d39a0f2ad4b7fbd4b757dc71b30/kaldi_native_fbank-1.24.0-cp312-cp312-manylinux_2_34_armv7l.manylinux_2_35_armv7l.whl", hash = "sha256:c8bd190dbe7b57565e87697499ccbee8014d1419ed245c598e9818086ee6e528", size = 424487, upload-time = "2026-12-15T07:36:39.245Z" },
+    { url = "https://files.pythonhosted.org/packages/f4/c3/f6d21fc6335d16231c81d41ac68872db99475c3c75a66eee0495199799ea/kaldi_native_fbank-1.24.0-cp312-cp312-win32.whl", hash = "sha256:e35bb6fbd23c26defeb79e6d2c6afc2c448edc20fdbd6fa21b30a6507259d011", size = 377935, upload-time = "2026-12-15T07:11:00.523Z" },
+    { url = "https://files.pythonhosted.org/packages/83/d1/6529d8dad19790555f04985d88a00f0cf6c6d830e2b303a0dd4221fed85b/kaldi_native_fbank-1.24.0-cp312-cp312-win_amd64.whl", hash = "sha256:0dc3d9358d6cf43572b54f0af7cbdd9d1475b8c253ec7910e5050eab5e45642a", size = 435977, upload-time = "2026-12-15T07:06:06.357Z" },
+    { url = "https://files.pythonhosted.org/packages/c4/ec/469c7fd16e264066c87e815a28098d1529e8de93ff9250be0c71b3122611/kaldi_native_fbank-1.24.0-cp312-cp312-win_arm64.whl", hash = "sha256:0771886b7390e2c8eff2a527d9300c0f18c1afc8e6e935cdefff5c8e5b29dfc8", size = 407402, upload-time = "2026-12-15T07:07:03.957Z" },
+    { url = "https://files.pythonhosted.org/packages/d7/7c/ae93cd802ad669f4f6caae66c29e300160c1c030115c47c0a817e9791cce/kaldi_native_fbank-1.24.0-cp313-cp313-macosx_10_13_universal2.whl", hash = "sha256:a3edd69a38da772c8fc37cffb8a1e2cad612c94778aa55f7335d86f08bd10ef2", size = 845715, upload-time = "2026-12-15T09:02:33.266Z" },
+    { url = "https://files.pythonhosted.org/packages/5b/89/da0f29723fcf4b0296e0a5a6612ff33d24bc318309e946cf018b25b56c7d/kaldi_native_fbank-1.24.0-cp313-cp313-macosx_10_15_x86_64.whl", hash = "sha256:13dc426a66986d899637c73b72a9981ec01a1f26b0de93456a6b1e5eed11226d", size = 482397, upload-time = "2026-12-15T07:57:18.52Z" },
+    { url = "https://files.pythonhosted.org/packages/ad/83/68464b9829c72c9d20f1787b312694504147ee70e584e29aecef2d7902f6/kaldi_native_fbank-1.24.0-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:9adee7793abc2df1224e22aef6ad25f1634767d5221e2fd56af5f73e9da0520d", size = 449706, upload-time = "2026-12-15T07:12:01.04Z" },
+    { url = "https://files.pythonhosted.org/packages/8a/67/4649993e516632b05aa671b1b4e8a99120f0235fec67305c7e3bfe5263e2/kaldi_native_fbank-1.24.0-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:83b165a989f14b893fa807c60e21c93ec0f406babd00684dcdedb536ee8027c5", size = 508762, upload-time = "2026-12-15T07:06:32.512Z" },
+    { url = "https://files.pythonhosted.org/packages/f4/e3/34ec1da040ef46d49bb94fc00f83b4ad762a7097911fd58aaf1bbbb2214e/kaldi_native_fbank-1.24.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:b25170a262ef8ad7b44becad69d0f7971894f18e2fc56774a6a47e014b3a6ba8", size = 549648, upload-time = "2026-12-15T07:10:33.468Z" },
+    { url = "https://files.pythonhosted.org/packages/72/92/27897b6ea94c8a03b140604045acddd2554748477170b9825a3303ab7af6/kaldi_native_fbank-1.24.0-cp313-cp313-manylinux_2_34_armv7l.manylinux_2_35_armv7l.whl", hash = "sha256:8ab16468a3edf78c6b98a2423ebd9a72deba9d292ccb58e1771292d3fe7bc1d8", size = 424434, upload-time = "2026-12-15T07:54:03.623Z" },
+    { url = "https://files.pythonhosted.org/packages/17/ed/00f55cd7ce6d26740da1bcee19dfd8066d0c698e5a499fba3bf778087ef4/kaldi_native_fbank-1.24.0-cp313-cp313-win32.whl", hash = "sha256:a36ac045c6f9bfe52f1da89c09fd0e7914fc9ba5748ab28a0f6c5751dcbe4516", size = 377753, upload-time = "2026-12-15T07:08:49.448Z" },
+    { url = "https://files.pythonhosted.org/packages/4f/32/9b1b6f7f2e6e9890df18a875d3d874478677eb4d5e725f2e23bfc5ce7d41/kaldi_native_fbank-1.24.0-cp313-cp313-win_amd64.whl", hash = "sha256:0eec30bbf6bd43645399dbe5f44080184ebead843bd91549f7e92cbaa2eb7772", size = 435952, upload-time = "2026-12-15T07:06:19.74Z" },
+    { url = "https://files.pythonhosted.org/packages/d0/fd/cc030bebbcb36078423730acc1890b7af5609f58770d9028e447a61b93d3/kaldi_native_fbank-1.24.0-cp313-cp313-win_arm64.whl", hash = "sha256:6a53dd7674633cc8a9ab8b30f3de6591c9f5d4c78580dfb92cba35627248fa3c", size = 407400, upload-time = "2026-12-15T07:06:37.344Z" },
+    { url = "https://files.pythonhosted.org/packages/33/bc/2cadc4f6a492b4e54e33f066c1960fce5c6fcd3fa46bd6b4a9a6b3092165/kaldi_native_fbank-1.24.0-cp314-cp314-macosx_10_15_universal2.whl", hash = "sha256:ca8b8a4f38bf9bc9ee2362f0208f3f6520aceb1b8dd5f5c0da264d7dcd272fc3", size = 846553, upload-time = "2026-12-15T07:53:54.548Z" },
+    { url = "https://files.pythonhosted.org/packages/1b/20/96558128ec7367fba7e978e2ae52050976c13b28a6407e6cc10159ea85e2/kaldi_native_fbank-1.24.0-cp314-cp314-macosx_10_15_x86_64.whl", hash = "sha256:7d562074b37dc6a937c42f965bbd2cbaee9799cca93b76e4f996c6b1bfd4edae", size = 482375, upload-time = "2026-12-15T07:49:47.444Z" },
+    { url = "https://files.pythonhosted.org/packages/3a/ec/6496155a4dcbfeb33cac2bc661fdd9000af870e1215b0bf1790719979f93/kaldi_native_fbank-1.24.0-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:438f5ea0d135d2454fba1e9337898ba83e58edfb1f25a0262b7d9c4456bf6211", size = 450682, upload-time = "2026-12-15T07:09:37.11Z" },
+    { url = "https://files.pythonhosted.org/packages/17/78/c7f2d04f6bf29108bd99caf4029ef09b261948305abca3bff2b1d4e87ba5/kaldi_native_fbank-1.24.0-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:dfa1d1603b577516f9ead07c2d380d6bb1747479f1ca92de2a29d73e696eaead", size = 510437, upload-time = "2026-12-15T07:09:51.825Z" },
+    { url = "https://files.pythonhosted.org/packages/ab/08/e378b61e1839ea5bed3075163a97a940576f1e0c211d7d6ef8ced766d4e6/kaldi_native_fbank-1.24.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:2c7d20f738dc614291a83d9e86072a2efd316cb9bdc0a0431c871ea5602a6461", size = 550539, upload-time = "2026-12-15T07:09:33.645Z" },
+    { url = "https://files.pythonhosted.org/packages/46/10/590888f01d224e86da411ec4426e0b49a209669703c82e8e2b233a83b737/kaldi_native_fbank-1.24.0-cp314-cp314-manylinux_2_34_armv7l.manylinux_2_35_armv7l.whl", hash = "sha256:027c0003ba1f111ff63754706744311347e4c7175058442f01f94115ae5ce55c", size = 423982, upload-time = "2026-12-15T07:54:18.093Z" },
+    { url = "https://files.pythonhosted.org/packages/a0/c6/e2b1ac1ac3531cd280db8eb2c1d1714ac0dd04d94df1b2c32fbd29b34614/kaldi_native_fbank-1.24.0-cp314-cp314-win32.whl", hash = "sha256:886168146c621862aad7754ff89f55674d2c62c4bc67667641dbc44422385c51", size = 383621, upload-time = "2026-12-15T07:09:43.634Z" },
+    { url = "https://files.pythonhosted.org/packages/a5/77/4fb32b161b488ab027bf8a8f1e7176f9d8ba070d3dc44b2b441be03217cb/kaldi_native_fbank-1.24.0-cp314-cp314-win_amd64.whl", hash = "sha256:de8bcf562d3db9a3cf99a3701773ba3a5484f24c94a862a15f507fa781517a86", size = 445109, upload-time = "2026-12-15T07:05:23.1Z" },
+    { url = "https://files.pythonhosted.org/packages/24/1b/189bcdc63db002739513af4e7a81a56424cd91c6ee08aff5594f4c431fbf/kaldi_native_fbank-1.24.0-cp314-cp314-win_arm64.whl", hash = "sha256:bf1efe00fc58f5db325f7a8af4661474cada697e63f5db3c10de5d548ecec526", size = 417322, upload-time = "2026-12-15T07:06:28.472Z" },
+    { url = "https://files.pythonhosted.org/packages/dc/02/296c055afb24c89daeb0a992bedfef14363dcea3694a83af3318cd53676c/kaldi_native_fbank-1.24.0-cp315-cp315-macosx_10_15_universal2.whl", hash = "sha256:99f2d42467ad6d801bc8c0d43b283974b2b95ea838aada94804eaf8154da3164", size = 846545, upload-time = "2026-12-15T07:36:25.942Z" },
+    { url = "https://files.pythonhosted.org/packages/72/7f/0dab22cc3b1f5eba1222ba276b32d5f48571a8baf4e8b4612dde3a144afb/kaldi_native_fbank-1.24.0-cp315-cp315-macosx_10_15_x86_64.whl", hash = "sha256:fb82a61a3782247672cb9c5681203bad3d5ec67fd60da94703d3db5421b4e9cf", size = 482365, upload-time = "2026-12-15T08:44:45.679Z" },
+    { url = "https://files.pythonhosted.org/packages/3a/b9/6699d6c8200af7b235ed386c09885fbeed99c11c7e31d394a722b9c3c5aa/kaldi_native_fbank-1.24.0-cp315-cp315-macosx_11_0_arm64.whl", hash = "sha256:8a711b79c1e1d844700f81881d179ce0397fe7cfc3bedb7b889f260680734ad3", size = 450692, upload-time = "2026-12-15T07:39:17.722Z" },
+    { url = "https://files.pythonhosted.org/packages/d8/45/905975b8ed4a8096133e09ff11fb39e2ef0b4a786162dbaa21082795a5aa/kaldi_native_fbank-1.24.0-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:0c479d606297f02298f630301fb2a69080c110df540c2c2748eacda17c364ebd", size = 510442, upload-time = "2026-12-15T07:10:03.97Z" },
+    { url = "https://files.pythonhosted.org/packages/19/ad/f36adf3815f2aaf7044d886a77e364835ccee4400d2e7ef0ae1e24358d13/kaldi_native_fbank-1.24.0-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:c36cb6a395d4bc79a955aa63be011c7ff4fe7a10bfea200c03ea1366d988ee69", size = 550543, upload-time = "2026-12-15T07:09:41.85Z" },
+    { url = "https://files.pythonhosted.org/packages/74/64/052e2041d5969dd16544fe6464a0ab4535336bfb943d8056386276fcd5b8/kaldi_native_fbank-1.24.0-cp315-cp315-manylinux_2_34_armv7l.manylinux_2_35_armv7l.whl", hash = "sha256:fc45479d5a90fbc085b0612c757924c350431576df9de56f2d10b858b2516d75", size = 423986, upload-time = "2026-12-15T07:54:15.69Z" },
+    { url = "https://files.pythonhosted.org/packages/fe/f9/9e629e7f310562fac7f55169c1ab0d0f3089654b5fce4bfd97ec3e38dade/kaldi_native_fbank-1.24.0-cp315-cp315-win32.whl", hash = "sha256:8bf1ff77be00ff0ec6549ad3b25cff9d30a55889f20e653930a31f59e6065193", size = 383617, upload-time = "2026-12-15T07:09:24.507Z" },
+    { url = "https://files.pythonhosted.org/packages/75/eb/6b8fd6b644c896d458351a46521b26c5b86d06ad1a97b127f51db0f2523f/kaldi_native_fbank-1.24.0-cp315-cp315-win_amd64.whl", hash = "sha256:00b620403b2bc9131b21386d4691f477094464c28dfdd54d41de86bb3f23841e", size = 445092, upload-time = "2026-12-15T07:06:04.257Z" },
+    { url = "https://files.pythonhosted.org/packages/30/fc/da0d599d463c47dd8e9480ce5edf123b7fd22b941d22cf779e8195aa9d74/kaldi_native_fbank-1.24.0-cp315-cp315-win_arm64.whl", hash = "sha256:1765ba9652548ba8e67a55345b1c3d68631218c8a17ca67b4b13a5140cc059cd", size = 417329, upload-time = "2026-12-15T07:06:44.729Z" },
 ]
 
 [[package]]
@@ -1604,11 +1648,11 @@ wheels = [
 
 [[package]]
 name = "setuptools"
-version = "84.2.1"
+version = "81.0.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/70/b3/c19426f783614d625699a4b247faf628ea9ab1db228674491767b417f9e1/setuptools-84.2.1.tar.gz", hash = "sha256:3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc", size = 1230289, upload-time = "2026-10-20T19:01:37.742Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/0d/1c/73e719955c59b8e424d015ab450f51c0af856ae46ea2da83eba51cc88de1/setuptools-81.0.0.tar.gz", hash = "sha256:487b53915f52501f0a79ccfd0c02c165ffe06631443a886740b91af4b7a5845a", size = 1198299, upload-time = "2026-02-06T21:10:39.601Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ef/55/6dc6d6bb953bdfc52519a0059592c52b6e3b8ad51cf8256dffceb55b0610/setuptools-84.2.1-py3-none-any.whl", hash = "sha256:ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2", size = 876263, upload-time = "2026-10-20T19:01:35.678Z" },
+    { url = "https://files.pythonhosted.org/packages/e1/e3/c164c88b2e5ce7b24d667b9bd83589cf4f3520d97cad01534cd3c4f55fdb/setuptools-81.0.0-py3-none-any.whl", hash = "sha256:fdd925d5c5d9f62e4b74b30d6dd7828ce236fd6ed998a08d81de62ce5a6310d6", size = 1062021, upload-time = "2026-02-06T21:10:37.175Z" },
 ]
 
 [[package]]
@@ -1733,7 +1777,7 @@ wheels = [
 
 [[package]]
 name = "torch"
-version = "2.16.0"
+version = "2.11.0"
 source = { registry = "https://download.pytorch.org/whl/cpu" }
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'darwin'",
@@ -1749,17 +1793,16 @@ dependencies = [
     { name = "typing-extensions" },
 ]
 wheels = [
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0-cp312-cp312-macosx_14_0_arm64.whl", hash = "sha256:c37a42e09e3cf742c4c17f7dd55bee2165025c4bc57162112e200f9dfa3f5af2", upload-time = "2026-12-16T14:39:12Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0-cp313-cp313-macosx_14_0_arm64.whl", hash = "sha256:a9f18cd6280485d3a16fb0dc83b3e9e07165281f39c1160e108976ceaae24758", upload-time = "2026-12-16T14:39:16Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0-cp314-cp314-macosx_14_0_arm64.whl", hash = "sha256:d2187bb66749b9d65c567b829badbd1188ebff1bbecdca4311c783394e765fc6", upload-time = "2026-12-16T14:39:21Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0-cp314-cp314t-macosx_14_0_arm64.whl", hash = "sha256:5e59e63181c935a0bb577d3ab829e748740ac2b83bd09c22f459445f7b397da3", upload-time = "2026-12-16T14:39:26Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0-cp315-cp315-macosx_14_0_arm64.whl", hash = "sha256:56342f9611826f0cc7120ce66c4b6aae5caec23bf67a35bf3b787473731ba6ac", upload-time = "2026-12-16T14:39:33Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0-cp315-cp315t-macosx_14_0_arm64.whl", hash = "sha256:d111534326802ae39813c473a9894e77e50617d09b8fd65f04977c625c27d6e0", upload-time = "2026-12-16T14:39:38Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.11.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:43b35116802c85fb88d99f4a396b8bd4472bfca1dd82e69499e5a4f9b8b4e252", upload-time = "2026-03-23T15:16:58Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.11.0-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:442ec9dc78592564fdad69cf0beaa9da2f82ab810ccb4f13903869a90bf3f15d", upload-time = "2026-03-23T15:17:02Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.11.0-cp313-cp313t-macosx_11_0_arm64.whl", hash = "sha256:cc3a195701bba2239c313ee311487f80f8aaebe9e89b9073dddbcf2f93b5a0ba", upload-time = "2026-03-23T15:17:06Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.11.0-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:072a0d6e4865e8b0dc0dbfe6ebed68fae235124222835ef03e5814d414d8c012", upload-time = "2026-03-23T15:17:10Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.11.0-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:23ec7789017da9d95b6d543d790814785e6f30905c5443efa8257d1490d73f79", upload-time = "2026-03-23T15:17:14Z" },
 ]
 
 [[package]]
 name = "torch"
-version = "2.16.0+cpu"
+version = "2.11.0+cpu"
 source = { registry = "https://download.pytorch.org/whl/cpu" }
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
@@ -1779,30 +1822,26 @@ dependencies = [
     { name = "typing-extensions" },
 ]
 wheels = [
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp312-cp312-linux_s390x.whl", hash = "sha256:1fc98ebc51a092c211d41a18f2913fa19cf1aa6daf93780f4bdff0065ed8c18f", upload-time = "2026-12-16T14:41:15Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:674cea895e38e9fe44baeb95554083576266e5a3aaa8edf67d2b1d89439dc03e", upload-time = "2026-12-16T14:41:26Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:3fbb45061f100b1ecc181ae0f4cae84f485569b51b59d069dff1127e2afb199e", upload-time = "2026-12-16T14:42:17Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp312-cp312-win_amd64.whl", hash = "sha256:3ad05a0f6755d26f741ef6433f69e3ce22a7ccb8e2a8a9ec96d1900fa0c49be8", upload-time = "2026-12-16T14:42:30Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp312-cp312-win_arm64.whl", hash = "sha256:b6bf5b80933e089eef8bdf0c4bb6b1163fcc0346606d9d95d76ddc17def96073", upload-time = "2026-12-16T14:42:35Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp313-cp313-linux_s390x.whl", hash = "sha256:5191d39a162f71c757ca23d3774512848b3ec84f63a38fee8fb7bdd3b01b1f23", upload-time = "2026-12-16T14:42:41Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp313-cp313-manylinux_2_28_aarch64.whl", hash = "sha256:27964b900af9d6ef46fef0f88d33539d81eefb1c01baab9b0b5cb7f93f122d96", upload-time = "2026-12-16T14:42:50Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:fc57e4c0ab24a187090e631e778c9519cdd3ed2ebf8950444e3daa8648ee2595", upload-time = "2026-12-16T14:42:59Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp313-cp313-win_amd64.whl", hash = "sha256:ab73394017443d418755507c4a14558c4e3f8814ca15595448c4a75249cf9a30", upload-time = "2026-12-16T14:43:07Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp313-cp313-win_arm64.whl", hash = "sha256:7dd520f8c557d0924f881777984befdd9edc1b553fb323a8d51d6f4004ac6a4c", upload-time = "2026-12-16T14:43:11Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp314-cp314-linux_s390x.whl", hash = "sha256:b5a278019c253013e554a1b39749e0777c0607684a2734501906b671b4adb5b3", upload-time = "2026-12-16T14:43:16Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp314-cp314-manylinux_2_28_aarch64.whl", hash = "sha256:ff0b448062684d18dbe56ef1319f9e55d32b3a86ade27a6e9faf71f9aec4c1de", upload-time = "2026-12-16T14:43:24Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:829879eec072385f61e5bd371a2e55fd8e6e23068e58eb6562ea5c933a3fd47e", upload-time = "2026-12-16T14:43:33Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp314-cp314-win_amd64.whl", hash = "sha256:9f6367139829bbc793ad814c86b9c40b57770ebc2922039e5a98a870ac589ba1", upload-time = "2026-12-16T14:43:41Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp314-cp314t-linux_s390x.whl", hash = "sha256:85ee88b71fb4d4ea9e7d53289b741cb6a7b55a12ceff852122a91adcbea228ff", upload-time = "2026-12-16T14:43:48Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp314-cp314t-manylinux_2_28_aarch64.whl", hash = "sha256:82e0f98c2198fa8d990853f7c7221ca30c7ff764221d3b68329c6b8aff088a17", upload-time = "2026-12-16T14:43:55Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:3a59926c1cc0cb84237056029925db137c1ce586d87e982f6a5d379fe4e6b8e5", upload-time = "2026-12-16T14:44:04Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp314-cp314t-win_amd64.whl", hash = "sha256:27ca9649527851133795d4c59ee0ad0124bdbd71b945772ccbe94f9527654d7a", upload-time = "2026-12-16T14:44:12Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp315-cp315-manylinux_2_28_aarch64.whl", hash = "sha256:7be3ae781359c891b7a4c9566c0e623de8bc6d98817e67a8a0dfc2a39a7cd000", upload-time = "2026-12-16T14:44:19Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp315-cp315-manylinux_2_28_x86_64.whl", hash = "sha256:c04dcb9e8ec0660a8f71424c22969d3ac023a5f0e216d085aef4d4f80f139b9c", upload-time = "2026-12-16T14:44:28Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp315-cp315-win_amd64.whl", hash = "sha256:877efe513f9b262c04ce58be578d597ddbb90f8777d2ba7489cee4653040ca6f", upload-time = "2026-12-16T14:44:36Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp315-cp315t-manylinux_2_28_aarch64.whl", hash = "sha256:4183c7b3615cb6e9819af2d8180a3a685acb4c4c156d5e9181441172be84976b", upload-time = "2026-12-16T14:44:42Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp315-cp315t-manylinux_2_28_x86_64.whl", hash = "sha256:3f8df00ad9012a93dbf88a063a11a49b36050ab6c4739621e0ea7436e7e4eabe", upload-time = "2026-12-16T14:44:51Z" },
-    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp315-cp315t-win_amd64.whl", hash = "sha256:fc6a184f7e39c7e06755d4a41947cd355207e9d604f8176c75def760c3cd431a", upload-time = "2026-12-16T14:44:59Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp312-cp312-linux_s390x.whl", hash = "sha256:2db3ae5404e32cb42b5fcbd94f13607761eaec0cf1687fde95095289d1e26cfb", upload-time = "2026-04-28T00:06:06Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:70ecb2659af6373b7c5336e692e665605b0201ea21ff51aaea47e1d75ea6b5aa", upload-time = "2026-04-28T00:06:14Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:f82e2ae20c1545bb03997d1cc3143d94e14b800038669ee1aca45808a9acc338", upload-time = "2026-04-28T00:06:24Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp312-cp312-win_amd64.whl", hash = "sha256:1abeaa46fa7532ed35ed79146f4de5d7a9d4b30462c98052ea4ddfe781ea3eca", upload-time = "2026-04-28T00:06:34Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp313-cp313-linux_s390x.whl", hash = "sha256:d1eff25ccc454faf21c9666c81bfab8e405e87c12d300708d4559620bc191a36", upload-time = "2026-04-28T00:06:42Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp313-cp313-manylinux_2_28_aarch64.whl", hash = "sha256:48b3e21a311445acdd0b27f13830e21d93adef70d4721e051e9f059baeb9b8f9", upload-time = "2026-04-28T00:06:51Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:45025d7752dbc6b4c784c03afaee9c5f19730ce084b2e43fc9a2fe1677d9ff86", upload-time = "2026-04-28T00:07:02Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp313-cp313-win_amd64.whl", hash = "sha256:ed70d4a4fc9f8b826c02fa1a9800a83820fb2fa6ae607680b53390f9ef394d85", upload-time = "2026-04-28T00:07:12Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp313-cp313t-linux_s390x.whl", hash = "sha256:65d427a196ab0abe359b93c5bffedd76ded02df2b1b1d2d9f11a2609b69f426a", upload-time = "2026-04-28T00:07:19Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp313-cp313t-manylinux_2_28_aarch64.whl", hash = "sha256:8f13dc7075ae04ca5f876a9f40b4e47522a04c23e30824b4409f42a3f3e57aa4", upload-time = "2026-04-28T00:07:27Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp313-cp313t-manylinux_2_28_x86_64.whl", hash = "sha256:8713bb8679376ea0ec25742100b6cfb8447e0904c48bddefb9eb0ac1abbfa60a", upload-time = "2026-04-28T00:07:37Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp313-cp313t-win_amd64.whl", hash = "sha256:62ec1f1694c185f601eab74eb7fc0e8e10c64c06ae82f13c3592774c231c4877", upload-time = "2026-04-28T00:07:47Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp314-cp314-linux_s390x.whl", hash = "sha256:c9a14c367f470623b978e273a4e1915995b4ba7a0ae999178b06c273eea3536f", upload-time = "2026-04-28T00:07:54Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp314-cp314-manylinux_2_28_aarch64.whl", hash = "sha256:71676f6a9a84bbd385e010198b51fa1c2324fb8f3c512a32d2c81af65f68f4c9", upload-time = "2026-04-28T00:08:02Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:f8481ea9088e4e5b81178a75aabdbb658bde8639bc1a15fd5d8f930abc966735", upload-time = "2026-04-28T00:08:11Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp314-cp314-win_amd64.whl", hash = "sha256:7575af4c9f7f7500ed62b1dafeb069aa0ba35b368a5f09793b3976b3d50f4fe4", upload-time = "2026-04-28T00:08:20Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp314-cp314t-linux_s390x.whl", hash = "sha256:825f1596878280a3a4c861441674888bc2d792e4ab7b045cb35feeab3f4f5dd7", upload-time = "2026-04-28T00:08:27Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp314-cp314t-manylinux_2_28_aarch64.whl", hash = "sha256:c8a0bdfb2fd915b6c2cd27c856f63f729c366a4917772eba6b2b02aa3bce70d5", upload-time = "2026-04-28T00:08:36Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:768f22924a25cad2adeb9c6cbac5159e71067c8d4019b1511960d7435a5ca652", upload-time = "2026-04-28T00:08:47Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.11.0%2Bcpu-cp314-cp314t-win_amd64.whl", hash = "sha256:6db45e7b2526d996fbf47c3d08737807a60a4e17996a6d91a97027fe260832c8", upload-time = "2026-04-28T00:08:57Z" },
 ]
 
 [[package]]
@@ -1905,11 +1944,12 @@ dependencies = [
 [package.optional-dependencies]
 asr = [
     { name = "hqq" },
+    { name = "kaldi-native-fbank" },
     { name = "pyarrow" },
     { name = "soundfile" },
     { name = "soxr" },
-    { name = "torch", version = "2.16.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin'" },
-    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform != 'darwin'" },
+    { name = "torch", version = "2.11.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin'" },
+    { name = "torch", version = "2.11.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform != 'darwin'" },
     { name = "transformers" },
 ]
 
@@ -1927,11 +1967,12 @@ dev = [
 requires-dist = [
     { name = "hqq", marker = "extra == 'asr'", specifier = "==0.2.8.post2" },
     { name = "jiwer", specifier = ">=4.0" },
+    { name = "kaldi-native-fbank", marker = "extra == 'asr'", specifier = ">=1.22" },
     { name = "numpy", specifier = ">=2.0" },
     { name = "pyarrow", marker = "extra == 'asr'", specifier = ">=17" },
     { name = "soundfile", marker = "extra == 'asr'", specifier = ">=0.12" },
     { name = "soxr", marker = "extra == 'asr'", specifier = ">=0.5" },
-    { name = "torch", marker = "extra == 'asr'", specifier = ">=2.6", index = "https://download.pytorch.org/whl/cpu" },
+    { name = "torch", marker = "extra == 'asr'", specifier = ">=2.6,<2.12", index = "https://download.pytorch.org/whl/cpu" },
     { name = "transformers", marker = "extra == 'asr'", specifier = ">=5.0" },
 ]
 provides-extras = ["asr"]

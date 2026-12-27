@@ -2,7 +2,7 @@
 
 import json
 from collections import Counter
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Sequence
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from itertools import repeat
@@ -28,6 +28,10 @@ MAIN_NOTE = (
     "Growth of tone-only errors divided by growth of onset-only and rime-only errors, "
     "with a 95% interval from resampling speakers. Above 1 means tone errors grew "
     "faster."
+)
+DECODER_NOTE = (
+    "The last row of each precision divides the growth of CTC by the growth of RNN-T. "
+    "Above 1 suggests that the decoder hides tone errors added by compression."
 )
 EXTRA_NOTE = (
     "The same ratio, but counting a part whenever it is wrong, alone or with others."
@@ -101,13 +105,18 @@ def score_run(path: Path, references: dict[str, Reference]) -> Result:
 
 
 def relative_growth(
-    models: list[Pair], top: Count, bottom: Count, region: str | None = None
+    models: list[Pair],
+    top: Count,
+    bottom: Count,
+    region: str | None = None,
+    weights: Sequence[float] | None = None,
 ) -> tuple[float, float, float]:
     """Growth of `top` errors over growth of `bottom` errors, with a 95% interval.
 
-    With several models, this is their geometric mean. The interval comes from
-    resampling speakers, because recordings from one speaker are related. The
-    same speakers are drawn for every model and precision.
+    With several models, this is their geometric mean, or with weights (1, -1),
+    the first divided by the second. The interval comes from resampling
+    speakers, because recordings from one speaker are related. The same
+    speakers are drawn for every model and precision.
     """
     chosen = [
         (original, compressed, [r for r in kept if region in (None, r.region)])
@@ -135,12 +144,14 @@ def relative_growth(
             )
         values.append(log_ratio(totals.sum(axis=1)))
         resampled.append(log_ratio(totals @ draws.T))
-    low, high = np.quantile(np.mean(resampled, axis=0), [0.025, 0.975])
-    return tuple(float(np.exp(x)) for x in (np.mean(values), low, high))
+    if weights is None:
+        weights = np.full(len(models), 1 / len(models))
+    low, high = np.quantile(np.dot(weights, resampled), [0.025, 0.975])
+    return tuple(float(np.exp(x)) for x in (np.dot(weights, values), low, high))
 
 
-def growth(*args) -> str:
-    return "{:.2f} ({:.2f}–{:.2f})".format(*relative_growth(*args))
+def growth(*args, **options) -> str:
+    return "{:.2f} ({:.2f}–{:.2f})".format(*relative_growth(*args, **options))
 
 
 def table(header: str, rows: Iterable[Iterable[object]]) -> str:
@@ -167,11 +178,22 @@ def report(grid: Grid, split: str, folder: Path, references: list[Reference]) ->
             for name in ("dataset", "decoding", "hqq")
         )
     ]
+    # The outputs of one model are compared with each other, so they must cover
+    # the same recordings, and a loop in one run removes the recording from all.
+    has_heads = any(run.head for run in runs)
+    looped = set()
+    if has_heads:
+        if len({frozenset(result.scores) for result in results.values()}) > 1:
+            raise ValueError("the runs cover different recordings")
+        looped = {
+            i for result in results.values() for i, s in result.scores.items() if s.loop
+        }
+        notes.append("- Sizes are calculated, not measured.")
+
     overview, counts = [], []
     pairs: dict[str, dict[str, Pair]] = {}  # by precision, then by model
-    for model in dict.fromkeys(run.model for run in runs):
-        name = model.rsplit("/", 1)[-1]
-        by_precision = {r.precision: results[r] for r in runs if r.model == model}
+    for name in dict.fromkeys(run.name for run in runs):
+        by_precision = {r.precision: results[r] for r in runs if r.name == name}
         ids = list(next(iter(by_precision.values())).scores)
         if any(result.scores.keys() != set(ids) for result in by_precision.values()):
             raise ValueError(f"{name}: the runs cover different recordings")
@@ -181,7 +203,8 @@ def report(grid: Grid, split: str, folder: Path, references: list[Reference]) ->
         kept = [
             by_id[i]
             for i in ids
-            if not any(result.scores[i].loop for result in by_precision.values())
+            if i not in looped
+            and not any(result.scores[i].loop for result in by_precision.values())
         ]
         notes.append(f"- {name}: {len(ids) - len(kept)} recordings left out for loops.")
 
@@ -208,26 +231,35 @@ def report(grid: Grid, split: str, folder: Path, references: list[Reference]) ->
     tone, others = only("tone"), only("onset", "rime")
     main, extra = [], []
     for precision, by_model in pairs.items():
-        groups = [(name, [pair]) for name, pair in by_model.items()]
+        groups = [(name, [pair], None) for name, pair in by_model.items()]
         if len(by_model) > 1:
-            average = f"**Average of {len(by_model)}**"
-            groups.append((average, list(by_model.values())))
-        for name, models in groups:
+            if has_heads:
+                combined, weights = "**CTC ÷ RNN-T**", (1, -1)
+            else:
+                combined, weights = f"**Average of {len(by_model)}**", None
+            groups.append((combined, list(by_model.values()), weights))
+        for name, models, weights in groups:
             distinct = growth(
                 models,
                 only("tone", regional=False),
                 only("onset", "rime", regional=False),
+                weights=weights,
             )
-            by_region = [growth(models, tone, others, region) for region in REGIONS]
-            main.append(
-                [name, precision, growth(models, tone, others), distinct, *by_region]
-            )
+            overall, *by_region = [
+                growth(models, tone, others, region, weights=weights)
+                for region in (None, *REGIONS)
+            ]
+            main.append([name, precision, overall, distinct, *by_region])
             parts = [involving("onset"), involving("rime")]
             extra.append(
                 [name, precision]
-                + [growth(models, involving("tone"), part) for part in parts]
+                + [
+                    growth(models, involving("tone"), part, weights=weights)
+                    for part in parts
+                ]
             )
 
+    compared = has_heads and any(len(by_model) > 1 for by_model in pairs.values())
     sections = [
         f"# Results on the {split} split",
         "\n".join(notes),
@@ -236,7 +268,7 @@ def report(grid: Grid, split: str, folder: Path, references: list[Reference]) ->
         "## Error counts, without loops",
         table(COUNTS_HEADER, counts),
         "## Relative tone growth",
-        MAIN_NOTE,
+        f"{MAIN_NOTE} {DECODER_NOTE}" if compared else MAIN_NOTE,
         table(
             f"Model | Precision | All | No regional pairs | {' | '.join(REGIONS)}", main
         ),

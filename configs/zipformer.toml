@@ -1,0 +1,35 @@
+# ZipFormer has two outputs on one encoder: CTC, which picks tokens from the
+# audio encoding alone, and RNN-T, which also sees the last two tokens it wrote.
+# Comparing them shows whether a decoder hides tone errors.
+precisions = ["fp16", "hqq8", "hqq4"]
+
+[dataset]
+id = "nguyendv02/ViMD_Dataset"
+revision = "3a5b30157034e7eadd5c75fae1a820c6f9383398"
+data_files = { valid = "data/valid-*.parquet", test = "data/test-*.parquet" }
+max_audio_seconds = 30   # the same recordings as PhoWhisper
+
+[decoding]
+method = "greedy"
+max_tokens_per_frame = 1
+batch_size = 16
+
+[hqq]
+group_size = 64
+# Only the shared encoder is compressed, so that both outputs get the same
+# damage. The last two layers are only used in training.
+skip_layers = [
+    "ctc_output.1",
+    "joiner.encoder_proj",
+    "joiner.decoder_proj",
+    "joiner.output_linear",
+    "simple_am_proj",
+    "simple_lm_proj",
+]
+compressed_layers = 343  # the run stops if a different number is found
+
+[[models]]
+id = "hynt/ZipFormer-150M-CR-CTC-RNNT-6000h"
+revision = "8c3d474d3d74cb247f4b8c7b0f8b48598ac8c1c6"
+name = "ZipFormer-150M"
+heads = ["ctc", "rnnt"]

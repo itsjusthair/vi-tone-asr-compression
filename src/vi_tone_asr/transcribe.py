@@ -6,7 +6,6 @@ import platform
 import subprocess
 import time
 from collections.abc import Iterator
-from dataclasses import asdict
 from fnmatch import fnmatch
 from importlib.metadata import version
 from itertools import batched, islice
@@ -17,15 +16,10 @@ import pyarrow.parquet as pq
 import soundfile
 import soxr
 import torch
-from hqq.core.quantize import BaseQuantizeConfig, HQQLinear
 from huggingface_hub import HfApi, hf_hub_download
-from transformers import WhisperForConditionalGeneration, WhisperProcessor
 
-from vi_tone_asr.grid import Grid, Run
+from vi_tone_asr.grid import SAMPLE_RATE, Grid, Run
 from vi_tone_asr.records import Transcript, append, read
-
-SAMPLE_RATE = 16_000  # what Whisper expects
-HQQ_BITS = {"hqq8": 8, "hqq4": 4}
 
 
 def recordings(dataset: dict, split: str) -> Iterator[tuple[str, bytes]]:
@@ -50,42 +44,6 @@ def decode_audio(data: bytes) -> np.ndarray:
     return soxr.resample(samples.mean(axis=1), rate, SAMPLE_RATE)
 
 
-def compress(model: WhisperForConditionalGeneration, bits: int, hqq: dict) -> None:
-    """Replace every linear layer, except the skipped ones, with an HQQ layer."""
-    config = BaseQuantizeConfig(nbits=bits, group_size=hqq["group_size"])
-    names = [
-        name
-        for name, module in model.named_modules()
-        if isinstance(module, torch.nn.Linear) and name not in hqq["skip_layers"]
-    ]
-    for name in names:
-        layer = HQQLinear(
-            model.get_submodule(name),
-            config,
-            compute_dtype=torch.float16,
-            device=str(model.device),
-        )
-        model.set_submodule(name, layer)
-
-    # An encoder layer has 6 linear layers and a decoder layer has 10. Without
-    # this check, a model that wasn't compressed could be saved as "4-bit".
-    expected = 6 * model.config.encoder_layers + 10 * model.config.decoder_layers
-    found = [m for m in model.modules() if isinstance(m, HQQLinear)]
-    if len(found) != expected or any(m.meta["nbits"] != bits for m in found):
-        raise RuntimeError(
-            f"compressed {len(found)} layers to {bits} bits, expected {expected}"
-        )
-
-
-def model_bytes(model: torch.nn.Module) -> int:
-    """Size of the weights in memory, including HQQ's scales and zero points."""
-    tensors = [*model.parameters(), *model.buffers()]
-    for module in model.modules():
-        if isinstance(module, HQQLinear):
-            tensors += [module.bias, module.meta["scale"], module.meta["zero"]]
-    return sum(t.nbytes for t in tensors if t is not None)
-
-
 def save_metadata(path: Path, settings: dict, environment: dict) -> None:
     """Record how the run was made, and refuse to mix settings in one file."""
     if path.exists() and json.loads(path.read_text())["settings"] != settings:
@@ -102,22 +60,17 @@ def transcribe(
 ) -> None:
     """Transcribe a split, continuing from any transcripts already saved."""
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    source = {
-        "pretrained_model_name_or_path": run.model,
-        "revision": run.model_revision,
-    }
-    processor = WhisperProcessor.from_pretrained(**source)
-    model = WhisperForConditionalGeneration.from_pretrained(
-        **source, dtype=torch.float16
-    )
-    model.to(device).eval()
-    if run.precision != "fp16":
-        compress(model, HQQ_BITS[run.precision], grid.hqq)
+    # Each model's own packages are only needed when it is used.
+    if run.head is None:
+        from vi_tone_asr.whisper import Whisper as Recognizer
+    else:
+        from vi_tone_asr.zipformer import ZipFormer as Recognizer
+    recognize = Recognizer(grid, run, device)
 
     save_metadata(
         out / split / f"{run.run_id}.meta.json",
         settings={
-            "run": asdict(run),
+            "run": run.settings(),
             "dataset": grid.dataset,
             "decoding": grid.decoding,
             "hqq": grid.hqq,
@@ -135,9 +88,9 @@ def transcribe(
                 text=True,
             ).strip(),
             "python": platform.python_version(),
-            **{name: version(name) for name in ("torch", "transformers", "hqq")},
+            **{name: version(name) for name in recognize.packages},
             "device": torch.cuda.get_device_name() if device == "cuda" else "cpu",
-            "model_bytes": model_bytes(model),
+            "model_bytes": recognize.model_bytes,
         },
     )
 
@@ -155,22 +108,10 @@ def transcribe(
                 continue
             yield utt_id, audio
 
-    decoding = dict(grid.decoding)
-    batch_size = decoding.pop("batch_size")
-    for batch in batched(clips(), batch_size):
+    for batch in batched(clips(), grid.decoding["batch_size"]):
         ids, audio = zip(*batch, strict=True)
         start = time.perf_counter()
-        inputs = processor(
-            audio,
-            sampling_rate=SAMPLE_RATE,
-            return_tensors="pt",
-            return_attention_mask=True,
-        ).to(device, torch.float16)
-        with torch.inference_mode():
-            tokens = model.generate(**inputs, **decoding).cpu()
-        # In Whisper's vocabulary, every text token comes before the end token.
-        lengths = (tokens < model.config.eos_token_id).sum(dim=1).tolist()
-        texts = processor.batch_decode(tokens, skip_special_tokens=True)
+        texts, cut_off = recognize(audio)
         seconds = (time.perf_counter() - start) / len(batch)
 
         append(
@@ -181,10 +122,10 @@ def transcribe(
                     hypothesis=text.strip(),
                     audio_seconds=len(clip) / SAMPLE_RATE,
                     decode_seconds=seconds,
-                    cut_off=length >= decoding["max_new_tokens"],
+                    cut_off=cut,
                 )
-                for utt_id, clip, text, length in zip(
-                    ids, audio, texts, lengths, strict=True
+                for utt_id, clip, text, cut in zip(
+                    ids, audio, texts, cut_off, strict=True
                 )
             ],
         )

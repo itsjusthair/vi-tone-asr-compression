@@ -85,7 +85,9 @@ def main(argv: list[str] | None = None) -> int:
             append(path, download(grid.dataset, args.split))
         text = report(grid, args.split, runs, read(path, Reference))
         args.out.mkdir(parents=True, exist_ok=True)
-        (args.out / f"{args.split}.md").write_text(text)
+        # Other run lists get their own file, so they don't replace the main table.
+        prefix = "" if args.grid.stem == "grid" else f"{args.grid.stem}-"
+        (args.out / f"{prefix}{args.split}.md").write_text(text)
         print(text)
         return 0
 
