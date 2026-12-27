@@ -35,6 +35,23 @@ def main(argv: list[str] | None = None) -> int:
         help="output folder (default: %(default)s)",
     )
 
+    stats = commands.add_parser(
+        "stats", parents=[shared], help="score the finished runs and write the tables"
+    )
+    stats.add_argument("--split", choices=["valid", "test"], default="valid")
+    stats.add_argument(
+        "--runs",
+        type=Path,
+        default=Path("results/runs"),
+        help="folder with the transcripts (default: %(default)s)",
+    )
+    stats.add_argument(
+        "--out",
+        type=Path,
+        default=Path("results/tables"),
+        help="output folder (default: %(default)s)",
+    )
+
     args = parser.parse_args(argv)
     if args.command is None:
         parser.print_help()
@@ -53,6 +70,23 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "runs":
         for run in grid.runs:
             print(run.run_id)
+        return 0
+
+    if args.command == "stats":
+        from vi_tone_asr.records import Reference, append, read
+        from vi_tone_asr.stats import report
+
+        runs = args.runs / args.split
+        path = runs / "references.jsonl"
+        if not path.exists():
+            # Imported here because it needs the `analysis` group.
+            from vi_tone_asr.references import download
+
+            append(path, download(grid.dataset, args.split))
+        text = report(grid, args.split, runs, read(path, Reference))
+        args.out.mkdir(parents=True, exist_ok=True)
+        (args.out / f"{args.split}.md").write_text(text)
+        print(text)
         return 0
 
     try:
