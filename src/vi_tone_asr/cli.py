@@ -52,6 +52,23 @@ def main(argv: list[str] | None = None) -> int:
         help="output folder (default: %(default)s)",
     )
 
+    plot = commands.add_parser(
+        "plot", parents=[shared], help="draw the charts from the tables"
+    )
+    plot.add_argument("--split", choices=["valid", "test"], default="valid")
+    plot.add_argument(
+        "--tables",
+        type=Path,
+        default=Path("results/tables"),
+        help="folder with the tables (default: %(default)s)",
+    )
+    plot.add_argument(
+        "--out",
+        type=Path,
+        default=Path("results/figures"),
+        help="output folder (default: %(default)s)",
+    )
+
     args = parser.parse_args(argv)
     if args.command is None:
         parser.print_help()
@@ -87,6 +104,18 @@ def main(argv: list[str] | None = None) -> int:
         args.out.mkdir(parents=True, exist_ok=True)
         (args.out / f"{args.split}.md").write_text(text)
         print(text)
+        return 0
+
+    if args.command == "plot":
+        # Imported here because it needs the `analysis` group.
+        from vi_tone_asr.plot import plot as draw
+
+        table = args.tables / f"{args.split}.md"
+        if not table.exists():
+            print(f"{table} not found. Run `vi-tone stats` first.", file=sys.stderr)
+            return 2
+        for path in draw(table, args.split, args.out):
+            print(path)
         return 0
 
     try:
